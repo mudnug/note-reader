@@ -19,8 +19,8 @@ Transform your notes (or articles via Obsidian Web Clipper) into an immersive au
 
 ### Reader
 
-- **Text-to-Speech**: Read Obsidian notes aloud using high-quality voices with online (Azure Cognitive Services) or local (Web Speech API) TTS.
-- **Reader Modes**: Enhanced mode with highlighting and progress tracking, and Lite mode for audio-only reading on mobile devices with the screen off.
+- **Text-to-Speech**: Read Obsidian notes aloud using high-quality voices with online (Azure Cognitive Services) or local (Web Speech API) TTS providers.
+- **Reader Modes**: Enhanced mode with highlighting and progress tracking, plus Lite mode for audio-focused reading.
 - **Media Key Support**: Use keyboard media keys for playback control.
 - **Resume Position**: Automatically remember and resume reading position (if enabled).
 - **Jump to Position**: Hover over any line in the editor while reading to reveal a play icon; click it to start reading from that exact line.
@@ -74,7 +74,7 @@ The plugin provides comprehensive settings accessible through Obsidian's setting
 ### Basic Settings
 
 - **Show ribbon icon**: Toggle to display the plugin's icon in the ribbon for quick access.
-- **Reader mode**: Choose between Enhanced (visual progress with highlighting) or Lite (audio focused, designed for mobile).
+- **Reader mode**: Choose between Enhanced (visual progress with highlighting) or Lite (audio focused).
 - **Hotkey configuration**: Button to switch to the hotkey settings screen to assign shortcuts.
 
 ### Content Filters
@@ -101,7 +101,7 @@ Additionally, enable phrase line filtering to ignore lines containing specific p
 
 ### Text-to-Speech
 
-- **Provider**: Choose between Online (Azure Cognitive Services) or Local (browser's Web Speech API).
+- **Provider**: Choose Online (Azure Cognitive Services) or Local (browser's Web Speech API).
 - **Voice**: Choose from available voices, grouped by locale with easy filtering by language and region.
 - **Pitch**: -50 to +50 Hz
 - **Speed**: 0.5x to 2.0x
@@ -188,10 +188,12 @@ To assign custom hotkeys:
 The TTS system has two modes:
 
 - **Local mode**: Uses the browser's Web Speech API (speechSynthesis) for client-side TTS, processing everything locally without sending data to external servers. This API may not be available on all platforms, including some Android devices.
-- **Online mode**: Uses Azure Cognitive Services, which sends text and a token to Microsoft servers for processing. They state all data transfers are encrypted and data is deleted immediately after processing. See their [data policy](https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/speech-service/text-to-speech/data-privacy-security?tabs=custom-neural-voice) for more details.
+- **Online mode**: Sends text and tokens over a secure WebSocket connection to Microsoft's servers for processing.
 
 **Voice Selection Dialog**: When using the voice selection dialog, country flags may be loaded from the network to display alongside voice options. If you prefer to avoid loading flags from the network, you can skip using the voice selection dialog and instead configure voices directly.
 
 ## Support and Contributing
 
 For support, please check the [GitHub repository](https://github.com/mudnug/note-reader) for issues and discussions.
+
+If you find the plugin useful, you can [support the developer](https://buymeacoffee.com/softwarefriend) from the links at the bottom of the plugin settings.
