@@ -728,7 +728,6 @@ input.note-reader-progress-slider {
     margin-top: var(--size-4-2);
     padding: 12px 14px;
     background: var(--background-primary-alt);
-   // border-radius: 8px;
     border-left: 3px solid var(--text-accent);
 }
 
