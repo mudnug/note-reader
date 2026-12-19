@@ -136,9 +136,10 @@ Additionally, enable phrase line filtering to ignore lines containing specific p
 
 ### Troubleshooting
 
-- **Target buffer ahead**: How much audio to prepare in advance, in seconds. Higher values reduce interruptions but use more memory.
+- **Target buffer ahead**: How much audio to prepare in advance, in seconds. Defaults to 180 seconds (360 seconds in Lite mode); synthesis resumes when the buffer drains to 30 seconds. Higher values reduce interruptions but use more memory.
 - **Read active note on load**: Automatically start reading on plugin load.
 - **Enable debug logging**: Verbose logging for debugging.
+- **Route desktop TTS through proxy**: Send online TTS requests through the Worker proxy instead of connecting directly to Microsoft. Mobile routing is unchanged.
 - **Show estimated reading time**: Display estimated time to read to the right of the progress bar.
 
 ### Statistics
@@ -156,6 +157,7 @@ The plugin provides the following commands accessible via the Command Palette (`
 - **Read note from top**: Reads the document from the beginning. If text is selected, reads only the selected portion (from the start of the selection to the cursor/selection end). Otherwise, reads the entire note from the top (or from the persisted position if enabled).
   - **Start reading from cursor**: Begins reading from the current cursor position in the active note.
   - **Read from selected text**: Reads only the currently selected text. Only available when text is selected.
+- **Read all notes in folder**: When Note Navigator is loaded, starts with the active Markdown note and continues in the Navigator sort order through the other Markdown notes in that same folder. Stops at the last note.
 - **Reload active note**: Reloads and restarts reading of the currently active note from the beginning.
 
 ### Playback Control Commands
@@ -171,7 +173,7 @@ The plugin provides the following commands accessible via the Command Palette (`
 
 ### Command Availability
 
-> **Reference:** Reading commands require an active markdown or text file to be open. Playback controls are only available while actively reading. Audio file generation requires the online TTS provider (see [TTS Provider](#text-to-speech) in Settings).
+> **Reference:** Reading commands require an active markdown or text file to be open. **Read all notes in folder** also requires Note Navigator to be loaded. Playback controls are only available while actively reading. Audio file generation requires the online TTS provider (see [TTS Provider](#text-to-speech) in Settings).
 
 ### Hotkey Configuration
 
